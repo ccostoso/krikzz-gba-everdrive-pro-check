@@ -1,10 +1,6 @@
-// TODO: Import nodemailer
 import nodemailer from 'nodemailer';
 
 export async function sendStockAlert() {
-    // TODO: Create email transporter
-    //   - Configure with your email service (Gmail, etc.)
-    //   - Use credentials from environment variables
     const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
@@ -13,11 +9,6 @@ export async function sendStockAlert() {
         }
     });
 
-    // TODO: Define email options
-    //   - from: your email
-    //   - to: where to receive alerts
-    //   - subject: something attention-grabbing
-    //   - html: formatted message with link to product
     const mailOptions = {
         from: process.env.EMAIL_USER,
         to: process.env.ALERT_EMAIL,
@@ -29,6 +20,5 @@ export async function sendStockAlert() {
         `
     };
 
-    // TODO: Send the email using transporter
     await transporter.sendMail(mailOptions);
 }
