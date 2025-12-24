@@ -1,0 +1,1 @@
+export type StockStatus = 'in-stock' | 'out-of-stock' | 'unknown';
